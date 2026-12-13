@@ -1,0 +1,24 @@
+name: CI
+
+on:
+    push:
+        branches: [main]
+    pull_request:
+
+jobs:
+    build:
+        runs-on: ubuntu-latest
+        env:
+            # The e2e snapshot is captured on macOS and isn't stable across OS font rendering,
+            # so CI skips the Cypress binary and runs unit tests, type checking, and the build.
+            CYPRESS_INSTALL_BINARY: 0
+        steps:
+            - uses: actions/checkout@v4
+            - uses: actions/setup-node@v4
+              with:
+                  node-version: 24
+                  cache: npm
+            - run: npm ci
+            - run: npm run typecheck
+            - run: npm test
+            - run: npm run build

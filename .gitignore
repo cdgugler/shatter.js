@@ -1,4 +1,9 @@
 node_modules
 dist/
 .cache
+.parcel-cache
 .npmrc
+examples/js/build/
+test/e2e/screenshots/
+test/e2e/videos/
+test/e2e/snapshots/**/__diff_output__/
