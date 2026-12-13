@@ -1,5 +1,5 @@
 node_modules
 dist/
-.cache
-examples/js/build
+examples/dist/
+package-lock.json
 README.md

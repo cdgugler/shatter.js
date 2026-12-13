@@ -1,81 +1,69 @@
 {
     "name": "@cdgugler/shatter",
-    "version": "2.0.1",
+    "version": "3.0.0",
+    "description": "Shatter.js provides simple image shattering by dividing an image (DOM Image element) by an array of coordinates.",
     "author": "Cory Gugler <cory.gugler@gmail.com> (https://www.addlime.com)",
-    "scripts": {
-        "build": "npm run buildlib && npm run buildexample",
-        "buildlib": "tsc -p tsconfig.json && tsc -p tsconfig-cjs.json",
-        "buildexample": "parcel build examples/js/*.js --dist-dir examples/js/build/ --no-cache",
-        "prepublishOnly": "npm run build",
-        "prepare": "husky",
-        "test": "jest",
-        "typecheck": "tsc -p tsconfig.json --noEmit",
-        "serve": "http-server examples/ -p 8080 -s",
-        "e2e": "npm run buildexample && concurrently -k \"npm run serve\" \"cypress open\"",
-        "e2erun": "npm run buildexample && concurrently -k -s first \"npm run serve\" \"cypress run\"",
-        "e2eupdate": "npm run buildexample && concurrently -k -s first \"npm run serve\" \"cypress run --expose updateSnapshots=true\""
+    "license": "MIT",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/cdgugler/shatter.js.git"
     },
-    "main": "./dist/cjs/index.js",
-    "module": "./dist/esm/index.js",
-    "files": [
-        "dist/"
+    "homepage": "https://github.com/cdgugler/shatter.js#readme",
+    "bugs": "https://github.com/cdgugler/shatter.js/issues",
+    "keywords": [
+        "image",
+        "shatter",
+        "canvas",
+        "voronoi"
     ],
-    "targets": {
-        "main": false,
-        "module": false
-    },
-    "jest": {
-        "roots": [
-            "<rootDir>/test/unit"
-        ],
-        "transform": {
-            "\\.[jt]sx?$": [
-                "babel-jest",
-                {
-                    "presets": [
-                        [
-                            "@babel/preset-env",
-                            {
-                                "targets": {
-                                    "node": "current"
-                                }
-                            }
-                        ],
-                        "@babel/preset-typescript"
-                    ]
-                }
-            ]
+    "type": "module",
+    "main": "./dist/index.js",
+    "types": "./dist/index.d.ts",
+    "exports": {
+        ".": {
+            "types": "./dist/index.d.ts",
+            "default": "./dist/index.js"
         }
     },
-    "browserslist": [
-        "last 3 and_chr versions",
-        "last 3 chrome versions",
-        "last 3 opera versions",
-        "last 3 ios_saf versions",
-        "last 3 safari versions"
+    "sideEffects": false,
+    "files": [
+        "dist",
+        "src"
     ],
+    "scripts": {
+        "clean": "node -e \"fs.rmSync('dist', { recursive: true, force: true })\"",
+        "build": "npm run clean && tsc -p tsconfig.build.json",
+        "build:examples": "vite build --config examples/vite.config.js",
+        "dev": "vite --config examples/vite.config.js",
+        "preview": "vite preview --config examples/vite.config.js --port 8080 --strictPort",
+        "typecheck": "tsc --noEmit",
+        "test": "vitest run",
+        "test:watch": "vitest",
+        "lint:package": "publint",
+        "prepublishOnly": "npm run typecheck && npm test && npm run build && npm run lint:package",
+        "prepare": "husky",
+        "e2e": "npm run build:examples && concurrently -k \"npm run preview\" \"cypress open\"",
+        "e2erun": "npm run build:examples && concurrently -k -s first \"npm run preview\" \"cypress run\"",
+        "e2eupdate": "npm run build:examples && concurrently -k -s first \"npm run preview\" \"cypress run --expose updateSnapshots=true\""
+    },
     "lint-staged": {
         "**/*": "prettier --write --ignore-unknown"
     },
     "dependencies": {
-        "@types/d3-voronoi": "^1.1.9",
-        "d3-voronoi": "^1.1.4"
+        "d3-delaunay": "^6.0.4"
     },
     "devDependencies": {
-        "@babel/core": "^7.29.19",
-        "@babel/preset-env": "^7.29.17",
-        "@babel/preset-typescript": "^7.29.17",
         "@simonsmith/cypress-image-snapshot": "^11.0.0",
-        "@types/jest": "^30.0.0",
-        "babel-jest": "^30.5.2",
+        "@types/d3-delaunay": "^6.0.4",
         "concurrently": "^10.1.0",
         "cypress": "^16.5.1",
-        "http-server": "^14.1.1",
         "husky": "^9.1.7",
-        "jest": "^30.5.2",
+        "jsdom": "^31.2.0",
         "lint-staged": "^17.7.0",
-        "parcel": "^2.16.4",
         "prettier": "^3.10.2",
-        "typescript": "~5.9.3"
+        "publint": "^0.3.25",
+        "typescript": "~5.9.3",
+        "vite": "^8.4.2",
+        "vitest": "^5.1.2"
     }
 }

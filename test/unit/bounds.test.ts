@@ -1,4 +1,5 @@
-import Bounds from '../../src/lib/Bounds';
+import { describe, expect, it } from 'vitest';
+import Bounds from '../../src/lib/Bounds.js';
 
 describe('Bounds', () => {
     it('initializes values to coords when instantiated', () => {

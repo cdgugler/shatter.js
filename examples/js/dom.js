@@ -1,5 +1,5 @@
-import { Shatter, VoronoiPieces } from '../../src/index';
-import loadImage from '../../src/lib/loadImage';
+import { Shatter, VoronoiPieces } from '../../src/index.ts';
+import loadImage from '../../src/lib/loadImage.ts';
 
 async function run() {
     const exImagePath = '/img/BlueMarbleNasa.png';
@@ -13,10 +13,10 @@ async function run() {
 
     formEl.addEventListener('submit', (event) => {
         event.preventDefault();
-        const pieces = event.target.elements?.pieces?.value;
+        const pieces = Number(event.target.elements?.pieces?.value);
 
-        if (pieces && Number(pieces) !== NaN) {
-            shatterExImage(Number(pieces));
+        if (Number.isInteger(pieces) && pieces > 0) {
+            shatterExImage(pieces);
         }
     });
 
@@ -30,12 +30,13 @@ async function run() {
         }
 
         const voropieces = VoronoiPieces({
-            height: original.width,
-            width: original.height,
+            width: original.naturalWidth,
+            height: original.naturalHeight,
             numPieces: num,
         });
 
-        const vshatter = new Shatter(exImagePath);
+        const vshatter = new Shatter();
+        vshatter.setImage(original);
         vshatter.setPieces(voropieces);
         let results = await vshatter.shatter();
 
