@@ -51,7 +51,7 @@ To run examples, clone repository and run:
 ```
 npm install
 npm run buildexample
-npx http-server examples/
+npm run serve
 ```
 
 ## API
@@ -103,7 +103,11 @@ Then pass the result into the `.setPieces()` method on Shatter.
 
 `npm run test` - run unit tests
 
-`npm run e2e` - run end to end tests
+`npm run e2e` - open Cypress to run end to end tests interactively
+
+`npm run e2erun` - run end to end tests headless
+
+`npm run e2eupdate` - regenerate the e2e image snapshot (screenshots vary by OS and browser version, so update it after upgrading Cypress)
 
 ## Live Demo
 
