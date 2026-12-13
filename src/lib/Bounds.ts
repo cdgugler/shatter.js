@@ -1,4 +1,4 @@
-import { Coordinate } from '../shatter';
+import type { Coordinate } from '../shatter.js';
 
 type Bound = {
     min: number;
@@ -15,17 +15,9 @@ export default class Bounds {
     }
 
     update(coord: Coordinate) {
-        if (coord[0] > this.x.max) {
-            this.x.max = coord[0];
-        }
-        if (coord[0] < this.x.min) {
-            this.x.min = coord[0];
-        }
-        if (coord[1] > this.y.max) {
-            this.y.max = coord[1];
-        }
-        if (coord[1] < this.y.min) {
-            this.y.min = coord[1];
-        }
+        this.x.min = Math.min(this.x.min, coord[0]);
+        this.x.max = Math.max(this.x.max, coord[0]);
+        this.y.min = Math.min(this.y.min, coord[1]);
+        this.y.max = Math.max(this.y.max, coord[1]);
     }
 }

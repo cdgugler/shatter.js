@@ -1,7 +1,7 @@
-const { defineConfig } = require('cypress');
-const { addMatchImageSnapshotPlugin } = require('@simonsmith/cypress-image-snapshot/plugin');
+import { defineConfig } from 'cypress';
+import { addMatchImageSnapshotPlugin } from '@simonsmith/cypress-image-snapshot/plugin';
 
-module.exports = defineConfig({
+export default defineConfig({
     fixturesFolder: 'test/e2e/fixtures',
     screenshotsFolder: 'test/e2e/screenshots',
     videosFolder: 'test/e2e/videos',

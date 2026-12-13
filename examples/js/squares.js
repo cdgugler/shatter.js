@@ -1,5 +1,5 @@
-import { Shatter, VoronoiPieces } from '../../src/index';
-import loadImage from '../../src/lib/loadImage';
+import { Shatter, VoronoiPieces } from '../../src/index.ts';
+import loadImage from '../../src/lib/loadImage.ts';
 
 async function run() {
     const originalImageContainer = document.querySelector('.js-original');
